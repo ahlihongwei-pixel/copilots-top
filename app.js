@@ -795,6 +795,21 @@ const TOOLS = [
 ];
 
 // ---------- STATE ----------
+const hostname = window.location.hostname.toLowerCase();
+let brandName = 'Copilots.top';
+let brandLogoHtml = 'Copilots<span class="logo-dot">.top</span>';
+
+if (hostname.includes('copilots.cc')) {
+  brandName = 'Copilots.cc';
+  brandLogoHtml = 'Copilots<span class="logo-dot">.cc</span>';
+} else if (hostname.includes('imcopilot.com')) {
+  brandName = 'Imcopilot.com';
+  brandLogoHtml = 'Imcopilot<span class="logo-dot">.com</span>';
+}
+
+I18N.en.meta_title = `${brandName} — The #1 AI Tools Directory`;
+I18N.zh.meta_title = `${brandName} — 全球AI工具中文导航第一站`;
+
 let currentLang = 'en';
 let currentPillar = 'tool'; // 'tool', 'agent', or 'mcp'
 let currentCategory = 'all';
@@ -826,6 +841,9 @@ function setLang(lang) {
 
   // Apply all i18n elements
   applyTranslations();
+
+  // Apply dynamic domain branding
+  applyDynamicBranding();
 
   // Re-render dynamic content
   renderCategories();
@@ -860,6 +878,16 @@ function applyTranslations() {
     const key = el.getAttribute('data-i18n');
     el.textContent = t(key);
   });
+}
+
+function applyDynamicBranding() {
+  document.querySelectorAll('.logo-text').forEach(el => {
+    el.innerHTML = brandLogoHtml;
+  });
+  const copyrightBrand = document.querySelector('.footer-copyright-brand');
+  if (copyrightBrand) {
+    copyrightBrand.textContent = brandName;
+  }
 }
 
 // ---------- INIT ----------
