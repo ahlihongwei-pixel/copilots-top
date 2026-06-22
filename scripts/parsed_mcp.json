@@ -1,0 +1,50 @@
+[
+  {
+    "name": "a2asearch-mcp",
+    "url": "https://github.com/tadas-github/a2asearch-mcp",
+    "domain": "github.com",
+    "desc_en": "📇 ☁️ - MCP server to search 4,800+ MCP servers, AI agents, CLI tools and agent skills. Install: `npx -y a2asearch-mcp`. Ask Claude: \"Find MCP servers for database access\". Free, no auth required."
+  },
+  {
+    "name": "imagen3-mcp",
+    "url": "https://github.com/hamflx/imagen3-mcp",
+    "domain": "github.com",
+    "desc_en": "📇 🏠 🪟 🍎 🐧 - A powerful image generation tool using Google's Imagen 3.0 API through MCP. Generate high-quality images from text prompts with advanced photography, artistic, and photorealistic controls."
+  },
+  {
+    "name": "anyquery",
+    "url": "https://github.com/julien040/anyquery",
+    "domain": "github.com",
+    "desc_en": "🏎️ 🏠 ☁️ - Query more than 40 apps with one binary using SQL. It can also connect to your PostgreSQL, MySQL, or SQLite compatible database. Local-first and private by design."
+  },
+  {
+    "name": "PersonalizationMCP",
+    "url": "https://github.com/YangLiangwei/PersonalizationMCP",
+    "domain": "github.com",
+    "desc_en": "🐍 ☁️ 🏠 🍎 🪟 🐧 - Comprehensive personal data aggregation MCP server with Steam, YouTube, Bilibili, Spotify, Reddit and other platforms integrations. Features OAuth2 authentication, automatic token management, and 90+ tools for gaming, music, video, and social platform data access."
+  },
+  {
+    "name": "astronomy-oracle",
+    "url": "https://github.com/gregario/astronomy-oracle",
+    "domain": "github.com",
+    "desc_en": "📇 🏠 🍎 🪟 🐧 - Accurate astronomical catalog data and observing session planner. 13,000+ deep-sky objects from OpenNGC with deterministic visibility, rise/transit/set, and alt/az calculations. `npx astronomy-oracle`"
+  },
+  {
+    "name": "myinstants-mcp",
+    "url": "https://github.com/austenstone/myinstants-mcp",
+    "domain": "github.com",
+    "desc_en": "📇 ☁️ 🏠 🍎 🪟 🐧 - A soundboard MCP server with millions of meme sounds from myinstants.com. Search, play, and browse categories — let your AI agent play vine boom when code compiles. `npx myinstants-mcp`"
+  },
+  {
+    "name": "blender-mcp",
+    "url": "https://github.com/ahujasid/blender-mcp",
+    "domain": "github.com",
+    "desc_en": "🐍 - MCP server for working with Blender"
+  },
+  {
+    "name": "bazi-mcp",
+    "url": "https://github.com/cantian-ai/bazi-mcp",
+    "domain": "github.com",
+    "desc_en": "📇 🏠 ☁️ 🍎 🪟 - Provides comprehensive and accurate Bazi (Chinese Astrology) charting and analysis"
+  }
+]

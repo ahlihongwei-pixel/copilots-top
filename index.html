@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Copilots.top — The #1 AI Tools Directory</title>
+  <meta name="description" id="pageDesc" content="Discover, compare and use the best AI tools worldwide. 130+ curated AI tools across writing, coding, image, video and more." />
+  <meta name="keywords" content="AI tools, AI directory, ChatGPT, Claude, Midjourney, Cursor, AI writing, AI coding, AI image" />
+  <meta property="og:title" content="Copilots.top — The #1 AI Tools Directory" />
+  <meta property="og:description" content="Discover the best AI tools in one place. 130+ curated tools updated weekly." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://copilots.top" />
+  <link rel="alternate" hreflang="en" href="https://copilots.top/?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://copilots.top/?lang=zh" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SALE ANNOUNCEMENT BANNER ===== -->
+  <div class="sale-banner" id="saleBanner" onclick="openSaleModal()">
+    <div class="sale-banner-content container">
+      <span class="sale-banner-tag" data-i18n="sale_banner_tag">DOMAIN FOR SALE</span>
+      <span class="sale-banner-text" data-i18n="sale_banner_text">🔥 Premium Domain & Website Copilots.top is FOR SALE! Click to view transaction details & contact owner →</span>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Copilots<span class="logo-dot">.top</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#categories" class="nav-link" onclick="switchPillar('tool')" data-i18n="nav_tools">Tools</a>
+        <a href="#categories" class="nav-link" onclick="switchPillar('agent')" data-i18n="nav_agents">Agents</a>
+        <a href="#categories" class="nav-link" onclick="switchPillar('mcp')" data-i18n="nav_mcp">MCP Servers</a>
+        <a href="#ranking" class="nav-link" data-i18n="nav_ranking">Rankings</a>
+        <a href="javascript:void(0)" class="nav-link nav-sale-link" onclick="openSaleModal()" data-i18n="nav_buy_site">💎 Buy Site</a>
+      </div>
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+          <span class="lang-divider">|</span>
+          <button class="lang-btn" id="btnZh" onclick="setLang('zh')">中文</button>
+        </div>
+        <button class="btn-submit" onclick="document.getElementById('submitModal').style.display='flex'" data-i18n="nav_submit">+ Submit Tool</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#categories" onclick="switchPillar('tool');document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_tools">Tools</a>
+      <a href="#categories" onclick="switchPillar('agent');document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_agents">Agents</a>
+      <a href="#categories" onclick="switchPillar('mcp');document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_mcp">MCP Servers</a>
+      <a href="#ranking" onclick="document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_ranking">Rankings</a>
+      <a href="javascript:void(0)" onclick="openSaleModal();document.getElementById('mobileMenu').classList.remove('open')" class="nav-sale-link-mobile" data-i18n="nav_buy_site">💎 Buy Site</a>
+      <div class="mobile-lang">
+        <button onclick="setLang('en');document.getElementById('mobileMenu').classList.remove('open')">English</button>
+        <button onclick="setLang('zh');document.getElementById('mobileMenu').classList.remove('open')">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero_badge_pre">Updated weekly · </span>
+        <strong id="totalCount">130</strong>
+        <span data-i18n="hero_badge_suf"> curated AI tools</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Find the Best</span><br />
+        <span class="gradient-text" data-i18n="hero_title_2">AI Tools</span>
+        <span data-i18n="hero_title_3">, All in One Place</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Covering AI writing, coding, image, video, and more —<br class="hide-mobile" />
+        find the right AI assistant for every task, fast.
+      </p>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" class="search-input"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Search AI tools, e.g. ChatGPT, Midjourney, Cursor..."
+            autocomplete="off" />
+          <button class="search-btn" id="searchBtn" data-i18n="search_btn">Search</button>
+        </div>
+        <div class="search-tags">
+          <span class="search-tag-label" data-i18n="search_hot">Trending:</span>
+          <button class="tag-pill" onclick="doSearch('ChatGPT')">ChatGPT</button>
+          <button class="tag-pill" onclick="doSearch('Cursor')">Cursor</button>
+          <button class="tag-pill" onclick="doSearch('Claude')">Claude</button>
+          <button class="tag-pill" onclick="doSearch('Antigravity')">Antigravity</button>
+          <button class="tag-pill" onclick="doSearch('Kimi')">Kimi</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" id="statToolsCount">30+</span>
+          <span class="stat-label" data-i18n="pillar_tools">AI Tools</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="statAgentsCount">5+</span>
+          <span class="stat-label" data-i18n="pillar_agents">AI Agents</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="statMcpCount">5+</span>
+          <span class="stat-label" data-i18n="pillar_mcp">MCP Servers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="cat_title">Browse by Category</h2>
+        <p class="section-desc" data-i18n="cat_desc">Choose a use case to find the right AI tools</p>
+      </div>
+
+      <!-- Pillar Switcher -->
+      <div class="pillar-switcher-wrap">
+        <div class="pillar-switcher" id="pillarSwitcher">
+          <button class="pillar-btn active" data-pillar="tool" onclick="switchPillar('tool')">
+            <span class="pillar-icon">🌐</span> <span data-i18n="pillar_tools">AI Tools</span>
+          </button>
+          <button class="pillar-btn" data-pillar="agent" onclick="switchPillar('agent')">
+            <span class="pillar-icon">🤖</span> <span data-i18n="pillar_agents">AI Agents</span>
+          </button>
+          <button class="pillar-btn" data-pillar="mcp" onclick="switchPillar('mcp')">
+            <span class="pillar-icon">🔌</span> <span data-i18n="pillar_mcp">MCP Servers</span>
+          </button>
+        </div>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE SECTIONS ===== -->
+  <section class="scene-section" id="scenes">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="scene_title">Find by Use Case</h2>
+        <p class="section-desc" data-i18n="scene_desc">Curated tool packs for different roles</p>
+      </div>
+      <div class="scene-grid" id="sceneGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== TOOLS ===== -->
+  <section class="tools-section" id="tools">
+    <div class="container">
+      <div class="tools-header">
+        <div class="tools-title-wrap">
+          <h2 class="section-title" id="toolsSectionTitle" data-i18n="tools_all">All Tools</h2>
+          <span class="tools-count" id="toolsCount"></span>
+        </div>
+        <div class="tools-controls">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="all" data-i18n="filter_all">All</button>
+            <button class="filter-tab" data-filter="free" data-i18n="filter_free">Free</button>
+            <button class="filter-tab" data-filter="freemium" data-i18n="filter_freemium">Freemium</button>
+            <button class="filter-tab" data-filter="paid" data-i18n="filter_paid">Paid</button>
+            <button class="filter-tab" data-filter="cn" data-i18n="filter_cn">🇨🇳 CN Available</button>
+          </div>
+          <select class="sort-select" id="sortSelect">
+            <option value="featured" data-i18n="sort_featured">Featured</option>
+            <option value="rating" data-i18n="sort_rating">By Rating</option>
+            <option value="name" data-i18n="sort_name">By Name</option>
+            <option value="newest" data-i18n="sort_newest">Newest</option>
+          </select>
+        </div>
+      </div>
+      <div class="tools-grid" id="toolsGrid"></div>
+      <div class="load-more-wrap">
+        <button class="btn-load-more" id="loadMoreBtn" data-i18n="load_more">Load More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RANKING ===== -->
+  <section class="ranking-section" id="ranking">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="rank_title">🔥 Weekly Top 10</h2>
+        <p class="section-desc" data-i18n="rank_desc">Most visited AI tools this week</p>
+      </div>
+      <div class="ranking-list" id="rankingList"></div>
+    </div>
+  </section>
+
+  <!-- ===== AI ACADEMY ===== -->
+  <section class="tutorials-section" id="tutorials">
+    <div class="container">
+      <div class="section-header tutorials-section-header">
+        <div class="section-header-left">
+          <h2 class="section-title" data-i18n="tut_title">AI Academy</h2>
+          <p class="section-desc" data-i18n="tut_desc">Trending video guides on AI tools, agents, and MCP servers</p>
+        </div>
+        <div class="tutorials-header-actions">
+          <span class="sync-status" id="syncStatus">
+            <span class="sync-status-dot"></span>
+            <span id="syncStatusText" data-i18n="sync_status_idle">Auto-sync active</span>
+          </span>
+          <button class="btn-sync" id="syncBtn" onclick="syncLatestTutorials()">
+            <span class="sync-btn-icon">🔄</span> <span data-i18n="btn_sync">Sync Latest</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Topic Tabs -->
+      <div class="tutorial-tabs" id="tutorialTabs"></div>
+      
+      <div class="tutorials-grid" id="tutorialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="newsletter-content">
+          <h2 class="newsletter-title" data-i18n="nl_title">Weekly AI Tools Digest</h2>
+          <p class="newsletter-desc" data-i18n="nl_desc">Get the latest AI tools and tips delivered to your inbox</p>
+          <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" id="emailInput" class="newsletter-input"
+              data-i18n-placeholder="nl_placeholder" placeholder="Enter your email address" required />
+            <button type="submit" class="newsletter-btn" data-i18n="nl_btn">Subscribe Free</button>
+          </form>
+          <p class="newsletter-privacy" data-i18n="nl_privacy">📧 Weekly digest, unsubscribe anytime</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">Copilots<span class="logo-dot">.top</span></span>
+          </a>
+          <p class="footer-desc" data-i18n="footer_desc">The #1 AI tools directory for discovering the best AI assistants worldwide.</p>
+          <div class="footer-social">
+            <a href="https://x.com/hflihongwei" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X/Twitter">𝕏</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_col1">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="selectCategory('chat')" data-i18n="cat_chat">Chat AI</a></li>
+            <li><a href="#" onclick="selectCategory('writing')" data-i18n="cat_writing">AI Writing</a></li>
+            <li><a href="#" onclick="selectCategory('coding')" data-i18n="cat_coding">AI Coding</a></li>
+            <li><a href="#" onclick="selectCategory('image')" data-i18n="cat_image">AI Image</a></li>
+            <li><a href="#" onclick="selectCategory('video')" data-i18n="cat_video">AI Video</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_col2">About</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="document.getElementById('submitModal').style.display='flex'" data-i18n="footer_submit">Submit Tool</a></li>
+            <li><a href="#" data-i18n="footer_advertise">Advertise</a></li>
+            <li><a href="#" data-i18n="footer_contact">Contact Us</a></li>
+            <li><a href="#" data-i18n="footer_privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_col3">Top Tools</h4>
+          <ul class="footer-links">
+            <li><a href="#">ChatGPT</a></li>
+            <li><a href="#">Claude</a></li>
+            <li><a href="#">Midjourney</a></li>
+            <li><a href="#">Cursor</a></li>
+            <li><a href="#">Kimi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Copilots.top · <span data-i18n="footer_tagline">The #1 AI Tools Directory</span></p>
+        <p class="footer-icp" data-i18n="footer_focus">Focused on AI tool discovery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== TOOL DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="toolModal" onclick="closeToolModal(event)">
+    <div class="modal-card" id="toolModalCard">
+      <button class="modal-close" onclick="closeModal('toolModal')">✕</button>
+      <div id="toolModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== VIDEO LIGHTBOX MODAL ===== -->
+  <div class="modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+    <div class="modal-card modal-video" id="videoModalCard">
+      <button class="modal-close" onclick="closeVideoModal()">✕</button>
+      <div class="modal-video-container">
+        <div class="modal-video-main">
+          <div class="modal-video-player" id="videoModalContent"></div>
+          <div class="modal-video-info" id="videoModalInfo"></div>
+        </div>
+        <div class="modal-video-sidebar">
+          <h4 class="sidebar-title" id="playlistTitle" data-i18n="playlist_title">Topic Playlist</h4>
+          <div class="sidebar-playlist" id="videoModalSidebar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WEBSITE SALE MODAL ===== -->
+  <div class="modal-overlay" id="saleModal" onclick="closeSaleModal(event)">
+    <div class="modal-card modal-sale">
+      <button class="modal-close" onclick="closeModal('saleModal')">✕</button>
+      <div class="modal-sale-container">
+        <!-- Left Column: Valuation & Deliverables -->
+        <div class="modal-sale-left">
+          <h2 class="modal-title gradient-text" data-i18n="sale_modal_title">Domain & Site Package For Sale</h2>
+          <p class="modal-subtitle" data-i18n="sale_modal_subtitle">Acquire Copilots.top - The premium brand domain and turnkey bilingual portal for AI Copilots and Agents.</p>
+          
+          <div class="sale-benefits-section">
+            <h3 class="sale-section-title" data-i18n="sale_benefits_title">Why Copilots.top?</h3>
+            <ul class="sale-benefits-list">
+              <li>
+                <span class="benefit-icon">🎯</span>
+                <div class="benefit-content">
+                  <strong data-i18n="benefit_1_title">Premium Industry Domain</strong>
+                  <p data-i18n="benefit_1_desc">Perfect brand name for the AI agent & copilot era. Highly memorable, brandable, and SEO-friendly.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon">⚡</span>
+                <div class="benefit-content">
+                  <strong data-i18n="benefit_2_title">Turnkey Bilingual Directory</strong>
+                  <p data-i18n="benefit_2_desc">Complete responsive frontend source code (EN/ZH), high speed, clean code, SEO semantic structures.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon">📹</span>
+                <div class="benefit-content">
+                  <strong data-i18n="benefit_3_title">Integrated Dynamic Features</strong>
+                  <p data-i18n="benefit_3_desc">Fully working AI Academy synchronizer, weekly rankings board, newsletter modules and robust i18n switcher.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sale-assets-section">
+            <h3 class="sale-section-title" data-i18n="sale_assets_title">Included Assets Checklist</h3>
+            <div class="sale-assets-grid">
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_1">Domain "imcopilot.com" ownership transfer</span></div>
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_2">Domain "copilots.cc" ownership transfer</span></div>
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_3">Domain "copilots.top" ownership transfer</span></div>
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_4">Complete HTML5/CSS3/Vanilla JS source code</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact & Form -->
+        <div class="modal-sale-right">
+          <div class="contact-matrix-card">
+            <h3 class="sale-section-title" data-i18n="contact_title">Direct Contact Owner</h3>
+            <div class="contact-buttons">
+              <a href="mailto:ahlihongwei@gmail.com?subject=Inquiry%20about%20AI%20Domain%20Portfolio" class="contact-btn email-btn">
+                <span class="btn-icon">📧</span>
+                <div class="contact-btn-info">
+                  <span class="btn-label" data-i18n="contact_email">Send Email</span>
+                  <span class="btn-val">ahlihongwei@gmail.com</span>
+                </div>
+              </a>
+              <a href="https://t.me/BRANDOLEECN" target="_blank" rel="noopener noreferrer" class="contact-btn telegram-btn">
+                <span class="btn-icon">✈️</span>
+                <div class="contact-btn-info">
+                  <span class="btn-label" data-i18n="contact_telegram">Telegram Direct</span>
+                  <span class="btn-val">@BRANDOLEECN</span>
+                </div>
+                <div class="qr-popover">
+                  <img src="telegram_qr.png" alt="Telegram QR Code" class="wechat-qr-img" />
+                  <span class="qr-tip" data-i18n="telegram_qr_tip">Scan to connect on Telegram</span>
+                </div>
+              </a>
+              <div class="contact-btn wechat-btn">
+                <span class="btn-icon">💬</span>
+                <div class="contact-btn-info">
+                  <span class="btn-label" data-i18n="contact_wechat">WeChat Contact</span>
+                  <span class="btn-val" data-i18n="contact_wechat_hover">Hover for QR Code</span>
+                </div>
+                <div class="qr-popover">
+                  <img src="wechat_qr.jpg" alt="WeChat QR Code" class="wechat-qr-img" />
+                  <span class="qr-tip" data-i18n="wechat_qr_tip">Scan to connect on WeChat</span>
+                </div>
+              </div>
+              <a href="https://x.com/hflihongwei" target="_blank" rel="noopener noreferrer" class="contact-btn x-btn">
+                <span class="btn-icon">𝕏</span>
+                <div class="contact-btn-info">
+                  <span class="btn-label" data-i18n="contact_x">X (Twitter)</span>
+                  <span class="btn-val">@hflihongwei</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="offer-form-card">
+            <h3 class="sale-section-title" data-i18n="offer_form_title">Make an Online Offer</h3>
+            <form id="offerForm" onsubmit="handleOfferSubmit(event)">
+              <div class="form-group">
+                <label class="form-label" data-i18n="offer_name">Your Name *</label>
+                <input type="text" id="offerName" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="offer_email">Your Contact Email *</label>
+                <input type="email" id="offerEmail" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="offer_price">Offer Price (USD) *</label>
+                <input type="number" id="offerPrice" class="form-input" placeholder="e.g. 5000" min="1" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="offer_message">Message / Questions (optional)</label>
+                <textarea id="offerMessage" class="form-input form-textarea" placeholder="Describe your plan or ask questions..."></textarea>
+              </div>
+              <button type="submit" class="btn-offer-submit" data-i18n="offer_submit_btn">Submit Offer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUBMIT MODAL ===== -->
+  <div class="modal-overlay" id="submitModal" onclick="closeToolModal(event)">
+    <div class="modal-card modal-submit">
+      <button class="modal-close" onclick="closeModal('submitModal')">✕</button>
+      <h2 class="modal-title" data-i18n="submit_title">Submit an AI Tool</h2>
+      <p class="modal-subtitle" data-i18n="submit_desc">Found a great AI tool? Share it with the community!</p>
+      <form class="submit-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="submit_name">Tool Name *</label>
+          <input type="text" id="toolName" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="submit_url">Website URL *</label>
+          <input type="url" id="toolUrl" class="form-input" placeholder="https://..." required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="submit_cat">Category *</label>
+          <select id="toolCategory" class="form-input" required>
+            <option value="">—</option>
+            <option>Chat AI</option><option>AI Writing</option><option>AI Coding</option>
+            <option>AI Image</option><option>AI Video</option><option>AI Audio</option>
+            <option>AI Search</option><option>AI Productivity</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="submit_desc_label">Description *</label>
+          <textarea id="toolDesc" class="form-input form-textarea" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="submit_email">Your Email (optional)</label>
+          <input type="email" id="submitterEmail" class="form-input" />
+        </div>
+        <button type="submit" class="btn-submit-form" data-i18n="submit_btn">Submit for Review</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Top">↑</button>
+
+  <!-- ===== SYNC LOADING OVERLAY ===== -->
+  <div class="sync-overlay" id="syncLoadingOverlay">
+    <div class="sync-overlay-card">
+      <div class="sync-spinner"></div>
+      <h3 class="sync-overlay-title" data-i18n="sync_loading_title">Synchronizing AI Academy</h3>
+      <div class="sync-checklist">
+        <div class="sync-item" id="syncStep1">
+          <span class="sync-icon">⏳</span> <span class="sync-text" data-i18n="sync_step_1">Connecting to YouTube API...</span>
+        </div>
+        <div class="sync-item" id="syncStep2">
+          <span class="sync-icon">⏳</span> <span class="sync-text" data-i18n="sync_step_2">Fetching latest agent tutorials...</span>
+        </div>
+        <div class="sync-item" id="syncStep3">
+          <span class="sync-icon">⏳</span> <span class="sync-text" data-i18n="sync_step_3">Writing metadata to database...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
